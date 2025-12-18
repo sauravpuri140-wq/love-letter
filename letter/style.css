@@ -1,0 +1,115 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #ffd6e8, #fff0f6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  width: 100%;
+  max-width: 340px;
+  text-align: center;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  background: #ff6f91;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 35px rgba(0,0,0,0.25);
+}
+
+/* FLAP */
+.flap {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 50%;
+  background: #ff4d6d;
+  transform-origin: top;
+  transition: 1s ease;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+/* LETTER */
+.letter {
+  position: absolute;
+  bottom: -100%;
+  width: 100%;
+  height: 100%;
+  background: white;
+  padding: 18px;
+  border-radius: 10px;
+  transition: 1s ease;
+}
+
+.envelope.open .letter {
+  bottom: 0;
+}
+
+/* HEARTS */
+.hearts span {
+  position: absolute;
+  bottom: 20px;
+  font-size: 22px;
+  opacity: 0;
+}
+
+.envelope.open .hearts span {
+  animation: floatUp 3s ease forwards;
+}
+
+.hearts span:nth-child(1) { left: 20%; }
+.hearts span:nth-child(2) { left: 40%; animation-delay: .3s; }
+.hearts span:nth-child(3) { left: 60%; animation-delay: .6s; }
+.hearts span:nth-child(4) { left: 80%; animation-delay: .9s; }
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-170px); opacity: 0; }
+}
+
+/* SPARKLES */
+.sparkles {
+  position: absolute;
+  top: 10px;
+  width: 100%;
+  color: #fff;
+  font-size: 14px;
+  opacity: 0;
+}
+
+.envelope.open .sparkles {
+  animation: sparkle 2s ease-in-out forwards;
+}
+
+@keyframes sparkle {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* BUTTON */
+button {
+  margin-top: 20px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 25px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 15px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+}

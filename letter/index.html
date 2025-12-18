@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <div class="envelope" id="envelope">
+
+    <div class="flap"></div>
+
+    <div class="sparkles">
+      ✨ ✨ ✨ ✨ ✨
+    </div>
+
+    <div class="hearts">
+      <span>❤️</span>
+      <span>💖</span>
+      <span>💕</span>
+      <span>💗</span>
+    </div>
+
+    <div class="letter">
+      <p>
+        <b>Dear Vedika,</b><br><br>
+        You are the most beautiful girl I’ve ever seen.<br>
+        I love you more than anything in this world ❤️
+      </p>
+    </div>
+  </div>
+
+  <button onclick="openLetter()">Open Letter 💌</button>
+
+  <audio id="song" src="song.mp3"></audio>
+</div>
+
+<script>
+function openLetter() {
+  document.getElementById("envelope").classList.add("open");
+  document.getElementById("song").play();
+}
+</script>
+
+</body>
+</html>
